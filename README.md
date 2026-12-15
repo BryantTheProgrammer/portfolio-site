@@ -23,6 +23,15 @@ To create a production build:
 npm run build
 ```
 
+## Check the local build
+
+The locked Astro release requires Node.js 22.12.0 or later. After building, run
+`python3 scripts/check-build.py` with Python 3.9+ and Poppler’s `pdftotext` installed.
+This local check verifies internal page links and section targets. It also flags
+phone links and likely North American phone numbers in markup, vCards and
+extractable PDF text. Check images and scanned documents manually. The script
+does not contact external services or deploy the site.
+
 ## Files
 
 - `src/pages/` — Astro page routes

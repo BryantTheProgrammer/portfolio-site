@@ -104,7 +104,7 @@ def onResponse(response):
     title: "SUDS — Soap Usage & Dispensing System",
     kicker: "Process / Edge",
     tagline: "Four-tank water quality monitoring with automated dosing at a fraction of vendor cost.",
-    metrics: ["$3,051 delivered", "$35,850 quote", "91% reduction"],
+    metrics: ["91% below vendor quote", "$3,051 delivered", "$35,850 quote"],
     tech: ["RevPi", "Python", "Ignition Perspective"],
     problem:
       "Electrostatic-dissipating soap in the glass washer was causing static-shock incidents on the line. Early conductivity sensing was unusable: the same supply that drove the probes also collapsed under load, so readings looked like process swings when they were really voltage drop and coupled noise.",
@@ -159,7 +159,7 @@ def tank_state(us_cm, low, high):
     title: "Plant Floor Visibility Platform",
     kicker: "SCADA / Operations",
     tagline: "Real-time operational visibility presented to the North America plant manager network.",
-    metrics: ["NA best practice", "Live visibility"],
+    metrics: ["North America best practice", "Live visibility"],
     tech: ["Ignition Perspective", "L2L REST API", "Jython"],
     problem:
       "During live production, teams kept asking which machines were down, which lines were impacted, and where on the floor. The answers were buried in scrolling L2L dispatch lists that required logging in and navigating. Every clarification cost response time.",

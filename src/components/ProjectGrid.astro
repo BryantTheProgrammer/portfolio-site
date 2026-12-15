@@ -8,12 +8,11 @@ import { projects } from "../data/projects.js";
       <img class="project-card__image" src={project.image} alt={project.alt} />
       <h3>{project.title}</h3>
       <p class="project-card__tagline">{project.tagline}</p>
-      <div class="project-card__chips" aria-label={`${project.title} metrics`}>
-        {project.metrics.map((metric) => <span>{metric}</span>)}
+      <div class="project-card__outcome">
+        <strong>{project.metrics[0]}</strong>
+        <span>{project.metrics.slice(1).join(" · ")}</span>
       </div>
-      <div class="project-card__chips project-card__chips--tech" aria-label={`${project.title} technologies`}>
-        {project.tech.map((technology) => <span>{technology}</span>)}
-      </div>
+      <p class="project-card__tools">{project.tech.join(" · ")}</p>
       <span class="project-card__action">View case study <span aria-hidden="true">→</span></span>
     </a>
   ))}
