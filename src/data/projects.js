@@ -21,7 +21,7 @@ export const projects = [
     title: "Laser Etcher Modernization",
     kicker: "Automation / Serialization",
     tagline: "I replaced a deprecated, network-dependent etching package with an in-house Ignition system that marks glass from the production schedule.",
-    metrics: ["$143K+ per implementation", "11 lines / 5 plants (rollout target)", "5,000 records/batch"],
+    metrics: ["$143K+ projected 3-year cost avoidance per build", "11 lines / 5 plants (rollout target)", "5,000 records/batch"],
     tech: ["Ignition Perspective", "Python/Jython", "SQL", "TCP / Dynamark", "PLC"],
     problem:
       "PPS, a deprecated Java-based etching package, depended on the network. When PPS or the network went down, lasers stopped etching to schedule: during one outage about 60,000 units shipped unetched, Venice went months unable to etch, and Stayton's etcher was beyond repair. Stayton was the only site without etching on a standard production line. The permanent etch identifies who made a unit, what it is, and where it was built, and traces back to its order and line. When labels are missing, it is the last ID left; it also supports warranty and customer care, IG certification, and brand.",

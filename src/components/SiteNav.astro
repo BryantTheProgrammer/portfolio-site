@@ -3,9 +3,10 @@ const { active = "portfolio", demo = false } = Astro.props;
 ---
 
 <div id="top" class="page-top-anchor" aria-hidden="true"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class:list={["site-header", { "site-header--demo": demo }]}>
   <div class="container nav">
-    <a class="brand" href="/">
+    <a class="brand" aria-label="Bryant Hayden home" href="/">
       <img src="/icons/icon-192.png" alt="" />
       <span>Bryant Hayden</span>
     </a>
