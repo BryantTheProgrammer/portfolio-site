@@ -46,10 +46,11 @@ Place a certificate file in `public/certifications/`, then update its record in 
 
 ```js
 assetPath: "/certifications/ignition-core.pdf",
-assetType: "pdf",
+preview: "/certifications/ignition-core.png",
+thumbnail: "/certifications/ignition-core-small.png",
 ```
 
-Use `assetType: "image"` for a JPG, PNG, or WebP certificate image. The tile popup will automatically show the matching preview and an open-link button.
+Render the entire PDF page for both PNGs. The Ignition certificate uses a 1560px preview and a 640px thumbnail, measured along the longer edge. Check both images for personal information. Omit all three fields for credentials without a public document.
 
 ## Add PWA and iPhone icons
 

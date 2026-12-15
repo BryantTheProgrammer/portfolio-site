@@ -49,9 +49,11 @@ const viewImages =
             <p class="ship-story__back"><a href="/projects">All projects</a></p>
             <h1>{project.title}</h1>
             <p class="lead">{project.tagline}</p>
-            <div class="project-card__chips" aria-label={`${project.title} metrics`}>
-              {project.metrics.map((metric) => <span>{metric}</span>)}
-            </div>
+            <a class="case-outcome" href="#results">
+              <strong>{project.metrics[0]}</strong>
+              <span>{project.metrics.slice(1).join(" · ")}</span>
+              <span>View results ↓</span>
+            </a>
             <div class="project-card__chips project-card__chips--tech" aria-label={`${project.title} technologies`}>
               {project.tech.map((technology) => <span>{technology}</span>)}
             </div>
@@ -69,7 +71,7 @@ const viewImages =
             <p class="ship-block__index">01</p>
             <div>
               <h2>Problem</h2>
-              <p>{project.problem}</p>
+              {project.problem.map((paragraph) => <p>{paragraph}</p>)}
             </div>
           </section>
 
@@ -77,7 +79,7 @@ const viewImages =
             <p class="ship-block__index">02</p>
             <div>
               <h2>Approach</h2>
-              <p>{project.approach}</p>
+              {project.approach.map((paragraph) => <p>{paragraph}</p>)}
             </div>
           </section>
 
@@ -139,13 +141,13 @@ const viewImages =
             <p class="ship-block__index">04</p>
             <div>
               <h2>Implementation</h2>
-              <p>{project.implementation}</p>
+              {project.implementation.map((paragraph) => <p>{paragraph}</p>)}
               <figure class="code-figure">
                 <figcaption>
                   <span>{project.code.filename}</span>
                   <span>{project.code.caption}</span>
                 </figcaption>
-                <pre><code>{project.code.source}</code></pre>
+                <pre tabindex="0" role="region" aria-label={`${project.code.filename} code sample`}><code>{project.code.source}</code></pre>
               </figure>
             </div>
           </section>

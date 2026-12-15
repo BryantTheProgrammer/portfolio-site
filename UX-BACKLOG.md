@@ -13,6 +13,12 @@
 - All four project diagrams expand into a scrollable dialog. Keyboard users can tab into the diagram, pan with arrow keys and close with Escape.
 - Case studies open an email draft with the project title in the subject. The homepage and contact cards provide a copy action with a manual fallback.
 
+## Sprint 5 · Case studies and credentials
+
+- **S5-01 through S5-05** — Constrain the case study grid, keep long code samples independently scrollable by keyboard, split dense explanations into paragraphs and link the lead metric to Results.
+- **S5-06 through S5-10** — Show the entire Ignition certificate with a zoomable viewer and original PDF link. Expand details in the page flow on both grids. The other four credentials have no public document attached.
+- **Validation** — Chromium layout checks covered ten widths from 320 to 1440px. Recheck on iPhone Safari before release, especially portrait and landscape zoom.
+
 ## UX review
 
 - **First visit** — The original split portrait remains. Phone visitors can use labeled links or swipe, and the role is visible earlier.
