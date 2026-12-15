@@ -29,3 +29,10 @@
 ## Standing requirements
 
 - **B02 · Phone privacy** — Keep personal phone numbers out of the site at all times, including hidden markup, metadata, contact links, vCards, PDFs and other downloads. Check replacement files before publishing. Sprint 1 removes the current references locally. Verify published pages and downloads after deployment.
+
+## Sprint 6 · Visual polish and editorial review
+
+- **S6-01 to S6-03** — Align the homepage sections, replace the boxed skills and case study sections with open layouts, and introduce each project with role, challenge, solution, impact and technology.
+- **S6-04 to S6-07** — Use fluid headings, fit entire project images into consistent frames, align keyboard and hover feedback, and describe engineering decisions in the first person. Keep forecasts separate from delivered outcomes.
+- **S6-08 · Browser review** — Checked the 13 content routes in Chromium at 12 widths from 320 to 1440px. The mobile axe-core scan found no outstanding automated violations on these routes. The remaining route redirects to Beyond work.
+- **S6-08 · Physical device review pending** — On iPhone Safari, use VoiceOver to navigate the project headings and summary, follow View results and return, pan the code and diagram without shifting the page, and open the Ignition certificate. Check zoom, rotation and focus after closing. Repeat the navigation with larger text and Reduce Motion enabled.

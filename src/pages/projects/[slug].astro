@@ -45,18 +45,25 @@ const viewImages =
       <article class="ship-story">
         <header class="ship-story__hero">
           <div class="container">
+            <p class="ship-story__back"><a href="/projects">← All projects</a></p>
             <p class="eyebrow">{project.kicker}</p>
-            <p class="ship-story__back"><a href="/projects">All projects</a></p>
             <h1>{project.title}</h1>
-            <p class="lead">{project.tagline}</p>
-            <a class="case-outcome" href="#results">
-              <strong>{project.metrics[0]}</strong>
-              <span>{project.metrics.slice(1).join(" · ")}</span>
-              <span>View results ↓</span>
-            </a>
-            <div class="project-card__chips project-card__chips--tech" aria-label={`${project.title} technologies`}>
-              {project.tech.map((technology) => <span>{technology}</span>)}
-            </div>
+            <dl class="case-summary" aria-label="Project summary">
+              <div><dt>My role</dt><dd>{project.role}</dd></div>
+              <div><dt>Challenge</dt><dd>{project.challenge}</dd></div>
+              <div><dt>Solution</dt><dd>{project.tagline}</dd></div>
+              <div>
+                <dt>Impact</dt>
+                <dd>
+                  <a class="case-outcome" href="#results">
+                    <strong>{project.metrics[0]}</strong>
+                    <span>{project.metrics.slice(1).join(" · ")}</span>
+                    <span>View results ↓</span>
+                  </a>
+                </dd>
+              </div>
+              <div><dt>Technology</dt><dd>{project.tech.join(" · ")}</dd></div>
+            </dl>
             <nav class="case-nav" aria-label="Case study sections">
               <a href="#problem">Problem</a>
               <a href="#architecture">Architecture</a>
