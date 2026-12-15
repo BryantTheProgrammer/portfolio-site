@@ -1,3 +1,7 @@
+---
+import { email } from "../data/contact";
+import CopyEmail from "../components/CopyEmail.astro";
+---
 <article class="virtual-card">
   <div class="virtual-card__identity">
     <div class="virtual-card__topline">
@@ -24,10 +28,11 @@
     <p class="eyebrow">Get in touch</p>
     <h3>Good systems start with a conversation.</h3>
     <div class="virtual-card__links">
-      <a href="mailto:bryantchayden@gmail.com">
+      <a href={`mailto:${email}`}>
         <span class="virtual-card__label">Email</span>
-        <span>bryantchayden@gmail.com</span>
+        <span>{email}</span>
       </a>
+      <CopyEmail />
       <a href="https://www.linkedin.com/in/bhcs1/" target="_blank" rel="noreferrer">
         <span class="virtual-card__label">LinkedIn</span>
         <span>linkedin.com/in/bhcs1</span>

@@ -1,4 +1,5 @@
 ---
+import { email } from "../../data/contact";
 import SiteNav from "../../components/SiteNav.astro";
 import BackToTop from "../../components/BackToTop.astro";
 import SiteCredit from "../../components/SiteCredit.astro";
@@ -38,7 +39,7 @@ const viewImages =
     <SiteIcons />
   </head>
   <body class="projects-page ship-story-page">
-    <SiteNav active="projects" />
+    <SiteNav />
 
     <main id="main-content" tabindex="-1">
       <article class="ship-story">
@@ -171,6 +172,10 @@ const viewImages =
               <h2>Reflection</h2>
               <p class="ship-reflection-label">What I’d do next</p>
               <p>{project.reflection}</p>
+              <a
+                class="button button--secondary project-inquiry"
+                href={`mailto:${email}?subject=${encodeURIComponent("Question about " + project.title)}`}
+              >Ask me about this project</a>
             </div>
           </section>
         </div>

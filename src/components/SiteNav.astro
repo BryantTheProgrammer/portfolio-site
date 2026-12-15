@@ -1,5 +1,16 @@
 ---
-const { active = "portfolio", demo = false } = Astro.props;
+const { demo = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/", label: "Portfolio" },
+  { href: "/projects", label: "Projects" },
+  { href: "/personal", label: "Beyond work" },
+  { href: "/contact", label: "Contact" },
+];
+const section = path.startsWith("/projects/") ? "/projects"
+  : path === "/contact-card" ? "/contact"
+  : ["/journey", "/resume", "/certifications", "/demo"].includes(path) ? "/"
+  : path;
 ---
 
 <div id="top" class="page-top-anchor" aria-hidden="true"></div>
@@ -11,14 +22,13 @@ const { active = "portfolio", demo = false } = Astro.props;
       <span>Bryant Hayden</span>
     </a>
     <nav class="nav__links" aria-label="Main navigation">
-      <a class:list={["nav__link", { "is-active": active === "portfolio" }]} href="/" aria-current={active === "portfolio" ? "page" : undefined}>Portfolio</a>
-      <a class:list={["nav__link", { "is-active": active === "projects" }]} href="/projects" aria-current={active === "projects" ? "page" : undefined}>Projects</a>
-      <a
-        class:list={["nav__link", "nav__link--beyond", { "is-active": active === "personal" }]}
-        href="/personal"
-        aria-current={active === "personal" ? "page" : undefined}
-      >Beyond work</a>
-      <a class:list={["nav__link", "nav__link--contact", { "is-active": active === "contact" }]} href="/contact" aria-current={active === "contact" ? "page" : undefined}>Contact</a>
+      {links.map(({ href, label }) => (
+        <a
+          class:list={["nav__link", { "is-active": section === href }]}
+          href={href}
+          aria-current={path === href ? "page" : section === href ? "location" : undefined}
+        >{label}</a>
+      ))}
     </nav>
   </div>
 </header>

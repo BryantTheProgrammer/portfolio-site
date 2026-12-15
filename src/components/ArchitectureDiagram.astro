@@ -70,6 +70,10 @@ const diagrams = {
 };
 
 const diagram = diagrams[slug];
+const connections = diagram?.edges.map(([from, to]) => {
+  const label = (id) => diagram.nodes.find((node) => node.id === id).label;
+  return `${label(from)} to ${label(to)}`;
+}).join(". ");
 
 function center(node) {
   return { x: node.x + node.w / 2, y: node.y + node.h / 2 };
@@ -88,18 +92,31 @@ function edgePath(fromId, toId) {
   <figure class="arch-diagram">
     <svg viewBox="0 0 820 248" role="img" aria-labelledby={`${slug}-arch-title ${slug}-arch-desc`}>
       <title id={`${slug}-arch-title`}>{title} architecture</title>
-      <desc id={`${slug}-arch-desc`}>Sanitized block diagram of data flow for {title}.</desc>
-      <rect x="0" y="0" width="820" height="248" rx="16" fill="#050914" />
-      <g fill="none" stroke="rgba(115, 194, 251, 0.45)" stroke-width="1.6">
-        {diagram.edges.map(([from, to]) => <path d={edgePath(from, to)} />)}
-      </g>
-      {diagram.nodes.map((node) => (
-        <g>
-          <rect x={node.x} y={node.y} width={node.w} height={node.h} rx="10" fill="#121a2d" stroke="rgba(126, 240, 197, 0.45)" />
-          <text x={node.x + node.w / 2} y={node.y + node.h / 2 - 6} text-anchor="middle" fill="#edf3ff" font-size="13" font-family="Arial, Helvetica, sans-serif">{node.label}</text>
-          <text x={node.x + node.w / 2} y={node.y + node.h / 2 + 12} text-anchor="middle" fill="#adbbd6" font-size="11" font-family="Arial, Helvetica, sans-serif">{node.sub}</text>
+      <desc id={`${slug}-arch-desc`}>{connections}.</desc>
+      <g id={`${slug}-blocks`}>
+        <rect x="0" y="0" width="820" height="248" rx="16" fill="#050914" />
+        <g fill="none" stroke="rgba(115, 194, 251, 0.45)" stroke-width="1.6">
+          {diagram.edges.map(([from, to]) => <path d={edgePath(from, to)} />)}
         </g>
-      ))}
+        {diagram.nodes.map((node) => (
+          <g>
+            <rect x={node.x} y={node.y} width={node.w} height={node.h} rx="10" fill="#121a2d" stroke="rgba(126, 240, 197, 0.45)" />
+            <text x={node.x + node.w / 2} y={node.y + node.h / 2 - 6} text-anchor="middle" fill="#edf3ff" font-size="13" font-family="Arial, Helvetica, sans-serif">{node.label}</text>
+            <text x={node.x + node.w / 2} y={node.y + node.h / 2 + 12} text-anchor="middle" fill="#adbbd6" font-size="11" font-family="Arial, Helvetica, sans-serif">{node.sub}</text>
+          </g>
+        ))}
+      </g>
     </svg>
+    <button class="button button--secondary" type="button" data-overview-open
+      aria-haspopup="dialog" aria-controls={`${slug}-expanded`}>Expand diagram</button>
+    <dialog class="ship-overview__dialog arch-viewer" id={`${slug}-expanded`} aria-label={`${title} architecture`}>
+      <button class="ship-overview__close" type="button" data-overview-close>Close</button>
+      <div class="arch-viewer__canvas" role="region" tabindex="0" aria-label="Scrollable architecture diagram">
+        <svg viewBox="0 0 820 248" role="img" aria-labelledby={`${slug}-arch-title ${slug}-arch-desc`}>
+          <use href={`#${slug}-blocks`} />
+        </svg>
+      </div>
+      <p>Scroll sideways to see the full diagram.</p>
+    </dialog>
   </figure>
 )}
