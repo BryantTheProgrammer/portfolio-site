@@ -20,7 +20,9 @@ export const projects = [
     ],
     title: "Laser Etcher Modernization",
     kicker: "Automation / Serialization",
-    tagline: "I replaced a deprecated, network-dependent etching package with an in-house Ignition system that marks glass from the production schedule.",
+    role: "I built the Ignition and Python software with controls and mechanical partners.",
+    challenge: "A network outage could stop scheduled etching and leave glass without a traceable ID.",
+    tagline: "I moved the schedule and laser communications to a local Ignition server. Operators can keep etching from the loaded batch during an outage.",
     metrics: ["$143K+ projected 3-year cost avoidance per build", "11 lines / 5 plants (rollout target)", "5,000 records/batch"],
     tech: ["Ignition Perspective", "Python/Jython", "SQL", "TCP / Dynamark", "PLC"],
     problem: [
@@ -89,7 +91,7 @@ def onResponse(response):
     },
     results: [
       { value: "$143K+", label: "Projected 3-year net avoidance per in-house build: vendor build/licensing avoided plus about $25K/year support/licensing. Reuse adds no vendor fee per line." },
-      { value: "Outage-proof", label: "Etches locally from the loaded schedule without a live network, PPS, or internet dependency" },
+      { value: "Local operation", label: "Etches locally from the loaded schedule without a live network, PPS, or internet dependency" },
       { value: "5,000 / batch", label: "Records per batch; sequence search added from operator feedback" },
     ],
     resultsNote:
@@ -115,7 +117,9 @@ def onResponse(response):
     ],
     title: "SUDS — Soap Usage & Dispensing System",
     kicker: "Process / Edge",
-    tagline: "Four-tank water quality monitoring with automated dosing at a fraction of vendor cost.",
+    role: "I built the monitoring and dosing system from the probes to the operator screen.",
+    challenge: "Electrical noise made four washer tanks appear to change conductivity as the supply voltage dropped.",
+    tagline: "I isolated the sensors and used Python to filter noisy readings before they reached the dosing controls.",
     metrics: ["91% below vendor quote", "$3,051 delivered", "$35,850 quote"],
     tech: ["RevPi", "Python", "Ignition Perspective"],
     problem: [
@@ -175,8 +179,10 @@ def tank_state(us_cm, low, high):
     overviewAlt: "Overview of the live plant-floor map with machine status by production area",
     title: "Plant Floor Visibility Platform",
     kicker: "SCADA / Operations",
-    tagline: "Real-time operational visibility presented to the North America plant manager network.",
-    metrics: ["North America best practice", "Live visibility"],
+    role: "I designed the floor map and integrated live L2L dispatch data.",
+    challenge: "Operators had to search dispatch lists to find a stopped machine and identify the affected line.",
+    tagline: "I mapped each machine to its physical location. One request per minute updates the entire floor, even when several displays are open.",
+    metrics: ["Adopted at a second plant", "Presented as a North America best practice"],
     tech: ["Ignition Perspective", "L2L REST API", "Jython"],
     problem: [
       "During live production, teams kept asking which machines were down, which lines were impacted, and where on the floor. The answers were buried in scrolling L2L dispatch lists that required logging in and navigating. Every clarification cost response time.",
@@ -239,14 +245,16 @@ def cell_style(severity):
     alt: "MES API and IIoT Integration project",
     title: "MES, API & IIoT Integration",
     kicker: "IIoT / Integration",
-    tagline: "L2L and RevPi standardization that turned repeatable integration into a two-hour playbook.",
+    role: "I led the site rollout of L2L and standardized Revolution Pi deployments.",
+    challenge: "Operators still recorded counts and downtime by hand on lines with older equipment.",
+    tagline: "I used a reusable gateway image and a three-step setup guide to connect machine signals to L2L and Ignition Edge.",
     metrics: ["~2 hr deployment", "Reusable images", "31+ plants"],
     tech: ["L2L REST API", "Node-RED", "RevPi"],
     problem: [
       "Production counts and downtime still depended on manual entry. The plant needed a cybersecurity-reviewed edge device that could read digital pulses and analog signals and hand them to L2L and Ignition Edge without a clipboard on the line.",
     ],
     approach: [
-      "Revolution Pi became the nervous system of the floor: a locked-down image, pulse and analog capture, and a documented path into Leading2Lean plus Ignition Edge. The point was a playbook other plants could copy, not a one-off panel.",
+      "I wanted other plants to be able to repeat the setup. I documented how to deploy a locked-down Revolution Pi image, capture pulses and analog signals, and send them to Leading2Lean and Ignition Edge.",
     ],
     architectureCaption:
       "Field pulses and analog loops terminate on a reviewed RevPi image. Node-RED / Python translate counts to engineering units, then fan out to L2L REST and Ignition Edge — no operator keying.",
