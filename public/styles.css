@@ -466,6 +466,26 @@ h1 {
   text-align: center;
 }
 
+.portfolio-impact__item:is(:hover, :focus-visible) {
+  background: rgba(115, 194, 251, 0.08);
+}
+
+.portfolio-impact__item span::after {
+  content: " →";
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.resume-section li[id],
+.ship-block[id] {
+  scroll-margin-top: 112px;
+}
+
+.resume-section li:target {
+  background: rgba(115, 194, 251, 0.2);
+  outline: 4px solid rgba(115, 194, 251, 0.2);
+}
+
 .portfolio-impact__item + .portfolio-impact__item {
   border-left: 1px solid var(--line);
 }
@@ -965,6 +985,25 @@ a.project-card:focus-visible {
   margin: 0;
   color: var(--muted);
   font-size: var(--type-sm);
+}
+
+.project-card__outcome {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: auto;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+.project-card__outcome span,
+.project-card__tools {
+  color: var(--muted);
+  font-size: var(--type-sm);
+}
+
+.project-card__tools {
+  margin: 0;
+  font-size: var(--type-xs);
 }
 
 .project-card__action {
@@ -1972,6 +2011,27 @@ a.project-card:focus-visible {
   margin-top: var(--space-4);
 }
 
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.case-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--type-sm);
+  font-weight: 700;
+}
+
+.case-nav a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .ship-story__body {
   display: grid;
   gap: var(--space-8);
@@ -2229,7 +2289,7 @@ a.project-card:focus-visible {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  height: clamp(500px, calc(100svh - 192px), 900px);
+  height: clamp(460px, calc(100svh - 310px), 820px);
   overflow: hidden;
   isolation: isolate;
   transition: --x 0.5s ease;
@@ -2286,11 +2346,11 @@ a.project-card:focus-visible {
 }
 
 .split-hero__link--professional .split-hero__headline {
-  font-size: clamp(3rem, 5vw, 4.75rem);
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
 }
 
 .split-hero__description {
-  max-width: 360px;
+  max-width: min(25vw, 360px);
   color: var(--muted);
   font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   line-height: 1.65;
@@ -2329,7 +2389,7 @@ a.project-card:focus-visible {
   z-index: 2;
   bottom: 0;
   left: 50%;
-  width: min(70vw, 900px);
+  width: min(42vw, 900px);
   height: 88%;
   transform: translateX(-50%);
   pointer-events: none;
@@ -2359,8 +2419,8 @@ a.project-card:focus-visible {
   .split-hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    height: clamp(420px, calc(100svh - 144px), 760px);
-    min-height: 420px;
+    /* Reserve room for the identity below the portrait on tall phones. */
+    height: clamp(340px, calc(100svh - 220px), min(100vw + 112px, 680px));
     transition: --x 0.3s ease;
     touch-action: pan-y;
   }
@@ -2387,7 +2447,7 @@ a.project-card:focus-visible {
   }
 
   .split-hero__image {
-    transform: translateX(-50%) scale(1.12);
+    transform: translateX(-50%);
     transform-origin: center bottom;
   }
 
