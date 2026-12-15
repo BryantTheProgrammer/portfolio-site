@@ -3567,3 +3567,75 @@ a.project-card:focus-visible {
     padding: 2px 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 160ms;
+  }
+}
+
+.project-inquiry {
+  margin-top: var(--space-2);
+}
+
+.arch-diagram > button {
+  margin-top: var(--space-3);
+  font-size: var(--type-sm);
+}
+
+.arch-viewer__canvas {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.arch-viewer__canvas svg {
+  min-width: 1060px;
+}
+
+.arch-viewer .ship-overview__close {
+  top: 6px;
+  min-height: 44px;
+}
+
+.arch-viewer p {
+  margin: var(--space-3) 0 0;
+  font-size: var(--type-sm);
+}
+
+@media (min-width: 1150px) {
+  .arch-viewer p {
+    display: none;
+  }
+}
+
+.copy-email button[hidden] {
+  display: none;
+}
+
+.copy-email [role="status"]:not(:empty) {
+  display: block;
+  font-size: var(--type-sm);
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.virtual-card__links .copy-email button {
+  color: #173b62;
+  border-color: #b8c7d8;
+  font-size: var(--type-sm);
+}
+
+@media (max-width: 760px) {
+  .contact-links .copy-email {
+    grid-column: 1 / -1;
+  }
+
+  .contact-links .copy-email button {
+    width: 100%;
+  }
+}

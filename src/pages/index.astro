@@ -1,4 +1,6 @@
 ---
+import { email } from "../data/contact";
+import CopyEmail from "../components/CopyEmail.astro";
 import SiteNav from "../components/SiteNav.astro";
 import BackToTop from "../components/BackToTop.astro";
 import SiteCredit from "../components/SiteCredit.astro";
@@ -146,10 +148,11 @@ const featured = projects.filter(({ slug }) => ["laser-etcher", "plant-floor-vis
               <p>Have a project or role in industrial automation, integration, or analytics? Tell me what you’re working on.</p>
             </div>
             <div class="contact-links">
-              <a class="button button--primary" href="mailto:bryantchayden@gmail.com">Email me</a>
+              <a class="button button--primary" href={`mailto:${email}`}>Email me</a>
               <a class="button button--secondary" href="https://www.linkedin.com/in/bhcs1/" target="_blank" rel="noreferrer">LinkedIn</a>
               <a class="button button--secondary" href="/contact-card">Contact card</a>
               <a class="button button--secondary" href="/resume">Resume</a>
+              <CopyEmail />
             </div>
           </div>
         </div>

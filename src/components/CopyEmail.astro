@@ -1,0 +1,27 @@
+---
+import { email } from "../data/contact";
+---
+
+<div class="copy-email">
+  <button type="button" class="button button--secondary" data-email={email} hidden>Copy email</button>
+  <span role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-email button").forEach((button) => {
+    const address = button.dataset.email;
+    const status = button.nextElementSibling;
+    if (!address || !status) return;
+
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = "Email copied";
+      } catch {
+        status.textContent = "Copy manually: " + address;
+      }
+    });
+  });
+</script>
