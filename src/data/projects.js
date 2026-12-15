@@ -23,14 +23,26 @@ export const projects = [
     tagline: "I replaced a deprecated, network-dependent etching package with an in-house Ignition system that marks glass from the production schedule.",
     metrics: ["$143K+ projected 3-year cost avoidance per build", "11 lines / 5 plants (rollout target)", "5,000 records/batch"],
     tech: ["Ignition Perspective", "Python/Jython", "SQL", "TCP / Dynamark", "PLC"],
-    problem:
-      "PPS, a deprecated Java-based etching package, depended on the network. When PPS or the network went down, lasers stopped etching to schedule: during one outage about 60,000 units shipped unetched, Venice went months unable to etch, and Stayton's etcher was beyond repair. Stayton was the only site without etching on a standard production line. The permanent etch identifies who made a unit, what it is, and where it was built, and traces back to its order and line. When labels are missing, it is the last ID left; it also supports warranty and customer care, IG certification, and brand.",
-    approach:
-      "I built a full-stack Python/Ignition replacement in house, deployed and supported on a local Ignition server. Titan ERP exports the production schedule as CSV to a network path; Ignition watches for new files and loads them into SQL. A Perspective HMI presents the batch. As each glass lite rides the float table, the DL05 PLC detects its position and triggers the Domino laser with the current record's data; the exit sensor advances the record. The gateway owns the Dynamark TCP conversation and waits for each response before sending the next command, preventing replies from getting scrambled. Etching runs locally without an internet dependency.",
+    problem: [
+      "PPS, a deprecated Java-based etching package, depended on the network. When PPS or the network went down, lasers stopped etching to schedule: during one outage about 60,000 units shipped unetched, Venice went months unable to etch, and Stayton's etcher was beyond repair. Stayton was the only site without etching on a standard production line.",
+      "The permanent etch identifies who made a unit, what it is, and where it was built, and traces back to its order and line. When labels are missing, it is the last ID left; it also supports warranty and customer care, IG certification, and brand.",
+    ],
+    approach: [
+      "I built a full-stack Python/Ignition replacement in house, deployed and supported on a local Ignition server.",
+      "Titan ERP exports the production schedule as CSV to a network path; Ignition watches for new files and loads them into SQL. A Perspective HMI presents the batch.",
+      "As each glass lite rides the float table, the DL05 PLC detects its position and triggers the Domino laser with the current record's data; the exit sensor advances the record.",
+      "The gateway owns the Dynamark TCP conversation and waits for each response before sending the next command, preventing replies from getting scrambled. Etching runs locally without an internet dependency.",
+    ],
     architectureCaption:
       "Titan ERP schedules arrive as CSV and load into SQL. Perspective presents the batch; the DL05 detects glass position and advances records, while the local Ignition gateway serializes Dynamark commands to the Domino laser and waits for each response.",
-    implementation:
-      "I built the Ignition and Python software; controls and mechanical partners handled the laser and float-table integration. Dynamark is a text protocol over TCP port 20000, terminated by CR/LF; replies are OK, RESULT, or ERROR n. On startup, the gateway loads the label and subscribes to SETMSG 1–5, 12, and 26. Its state machine covers DISCONNECTED, INITIALIZING, IDLE/READY, TX IN FLIGHT, WAITING MSG 26, PRINTING (MSG 2 to MSG 3), NOT READY (MSG 4/12), and FAULT (ERROR, TCP loss, or MSG 5). The CommandQueue, EtcherBusy, EtcherFaulted, and isConnected tags support this flow. A diagnostics view shows the state diagram and live etcherAI_P.writeToEtcher log for multi-session debugging. The operator HMI includes schedule selection, Start/Stop, Cycle-Start/Send-to-Print, Mark-Done and Mark-Reject, Show Rework, a live etch preview with record values, and paging through batches of about 5,000 records (about 500 pages). I added Sequence Search after operators requested it on the floor. Etch content is standardized, including the JW prefix and AAMA certification information, so it can replace the separate AAMA Gold sticker.",
+    implementation: [
+      "I built the Ignition and Python software; controls and mechanical partners handled the laser and float-table integration.",
+      "Dynamark is a text protocol over TCP port 20000, terminated by CR/LF; replies are OK, RESULT, or ERROR n. On startup, the gateway loads the label and subscribes to SETMSG 1–5, 12, and 26.",
+      "Its state machine covers DISCONNECTED, INITIALIZING, IDLE/READY, TX IN FLIGHT, WAITING MSG 26, PRINTING (MSG 2 to MSG 3), NOT READY (MSG 4/12), and FAULT (ERROR, TCP loss, or MSG 5). The CommandQueue, EtcherBusy, EtcherFaulted, and isConnected tags support this flow.",
+      "A diagnostics view shows the state diagram and live etcherAI_P.writeToEtcher log for multi-session debugging.",
+      "The operator HMI includes schedule selection, Start/Stop, Cycle-Start/Send-to-Print, Mark-Done and Mark-Reject, Show Rework, a live etch preview with record values, and paging through batches of about 5,000 records (about 500 pages). I added Sequence Search after operators requested it on the floor.",
+      "Etch content is standardized, including the JW prefix and AAMA certification information, so it can replace the separate AAMA Gold sticker.",
+    ],
     code: {
       lang: "python",
       filename: "etcherAI_P.py",
@@ -106,14 +118,19 @@ def onResponse(response):
     tagline: "Four-tank water quality monitoring with automated dosing at a fraction of vendor cost.",
     metrics: ["91% below vendor quote", "$3,051 delivered", "$35,850 quote"],
     tech: ["RevPi", "Python", "Ignition Perspective"],
-    problem:
-      "Electrostatic-dissipating soap in the glass washer was causing static-shock incidents on the line. Early conductivity sensing was unusable: the same supply that drove the probes also collapsed under load, so readings looked like process swings when they were really voltage drop and coupled noise.",
-    approach:
-      "I treated it as a measurement problem before a software problem. Star grounding came first. Then Atlas Scientific conductivity modules got their own isolated supply and differential wiring into a Revolution Pi, with Python normalizing tank data for an Ignition Perspective dosing view.",
+    problem: [
+      "Electrostatic-dissipating soap in the glass washer was causing static-shock incidents on the line.",
+      "Early conductivity sensing was unusable: the same supply that drove the probes also collapsed under load, so readings looked like process swings when they were really voltage drop and coupled noise.",
+    ],
+    approach: [
+      "I treated it as a measurement problem before a software problem. Star grounding came first.",
+      "Then Atlas Scientific conductivity modules got their own isolated supply and differential wiring into a Revolution Pi, with Python normalizing tank data for an Ignition Perspective dosing view.",
+    ],
     architectureCaption:
       "Four washer tanks feed isolated Atlas Scientific conductivity modules. Independent 5 V rails and differential pairs land on the RevPi; Perspective only sees cleaned engineering units and dose commands.",
-    implementation:
+    implementation: [
       "The edge script never trusts a raw UART line. It rejects probe chatter, converts microsiemens to a tank state, and only then writes tags the Perspective application uses for alarming and dose control.",
+    ],
     code: {
       lang: "python",
       filename: "suds_conductivity.py",
@@ -161,14 +178,21 @@ def tank_state(us_cm, low, high):
     tagline: "Real-time operational visibility presented to the North America plant manager network.",
     metrics: ["North America best practice", "Live visibility"],
     tech: ["Ignition Perspective", "L2L REST API", "Jython"],
-    problem:
+    problem: [
       "During live production, teams kept asking which machines were down, which lines were impacted, and where on the floor. The answers were buried in scrolling L2L dispatch lists that required logging in and navigating. Every clarification cost response time.",
-    approach:
-      "I built a spatial status layer in Ignition Perspective. Machines sit where they physically are on the plant layout, colored by their most severe open L2L dispatch: red for down, yellow for impacted, and green for no impacting dispatches. All / Maint / IT filters scope by dispatch trade; area buttons jump to each production area, and the map supports zoom and pan. Double-clicking an asset opens that machine in L2L. It is designed to stay open on shared floor displays: a constant visual aid, not a report.",
+    ],
+    approach: [
+      "I built a spatial status layer in Ignition Perspective. Machines sit where they physically are on the plant layout, colored by their most severe open L2L dispatch: red for down, yellow for impacted, and green for no impacting dispatches.",
+      "All / Maint / IT filters scope by dispatch trade; area buttons jump to each production area, and the map supports zoom and pan. Double-clicking an asset opens that machine in L2L. It is designed to stay open on shared floor displays: a constant visual aid, not a report.",
+    ],
     architectureCaption:
       "L2L remains the system of record. Once per minute, a single Ignition gateway REST API call reads all open dispatches for the site, resolves the most severe status for each machine by machine code, and refreshes the Perspective floor map. Double-clicking an asset opens that machine directly in L2L.",
-    implementation:
-      "I derive status from L2L dispatches: one gateway call refreshes the whole floor, keeping Perspective clients lightweight. Authenticated editing mode lets users move, add, and adjust assets live without a redeploy or Designer work; an L2L custom property defines each asset's map shape. The responsive layout works from an iPad mini to a 75-inch floor TV and in the Ignition Perspective mobile app. This is a visual awareness layer: it does not replace L2L dashboards, control machines, perform analytics, or act as a CMMS. The template needs a new background layout and the site's L2L code and dispatch types; it is already in use at another plant, and other sites have asked for it.",
+    implementation: [
+      "I derive status from L2L dispatches: one gateway call refreshes the whole floor, keeping Perspective clients lightweight.",
+      "Authenticated editing mode lets users move, add, and adjust assets live without a redeploy or Designer work; an L2L custom property defines each asset's map shape. The responsive layout works from an iPad mini to a 75-inch floor TV and in the Ignition Perspective mobile app.",
+      "This is a visual awareness layer: it does not replace L2L dashboards, control machines, perform analytics, or act as a CMMS.",
+      "The template needs a new background layout and the site's L2L code and dispatch types; it is already in use at another plant, and other sites have asked for it.",
+    ],
     code: {
       lang: "python",
       filename: "dispatch_status.py",
@@ -218,14 +242,17 @@ def cell_style(severity):
     tagline: "L2L and RevPi standardization that turned repeatable integration into a two-hour playbook.",
     metrics: ["~2 hr deployment", "Reusable images", "31+ plants"],
     tech: ["L2L REST API", "Node-RED", "RevPi"],
-    problem:
+    problem: [
       "Production counts and downtime still depended on manual entry. The plant needed a cybersecurity-reviewed edge device that could read digital pulses and analog signals and hand them to L2L and Ignition Edge without a clipboard on the line.",
-    approach:
+    ],
+    approach: [
       "Revolution Pi became the nervous system of the floor: a locked-down image, pulse and analog capture, and a documented path into Leading2Lean plus Ignition Edge. The point was a playbook other plants could copy, not a one-off panel.",
+    ],
     architectureCaption:
       "Field pulses and analog loops terminate on a reviewed RevPi image. Node-RED / Python translate counts to engineering units, then fan out to L2L REST and Ignition Edge — no operator keying.",
-    implementation:
+    implementation: [
       "Pulse totals become production quantity in one function. The REST client posts a sanitized payload and treats timeouts as a buffer, not a lost count, so a MES hiccup does not erase what the sensor already saw.",
+    ],
     code: {
       lang: "python",
       filename: "revpi_to_l2l.py",

@@ -11,7 +11,8 @@ const certifications = [
     summary: "Validated foundation in Ignition platform development, configuration, and support.",
     details: "A focused credential for building reliable Ignition systems across visualization, data, security, alarming, and operational workflows.",
     assetPath: "/certifications/ignition-8-1-certified.pdf",
-    assetType: "pdf",
+    preview: "/certifications/ignition-8-1-certified.png",
+    thumbnail: "/certifications/ignition-8-1-certified-small.png",
   },
   {
     id: "ignition-university",
@@ -22,8 +23,6 @@ const certifications = [
     category: "SCADA / HMI",
     summary: "Formal training in the Ignition ecosystem and plant-floor application patterns.",
     details: "This credential supports practical work across Perspective, gateway configuration, tags, scripting, and production-oriented SCADA design.",
-    assetPath: "",
-    assetType: "",
   },
   {
     id: "responsive-web-design",
@@ -34,8 +33,6 @@ const certifications = [
     category: "Web development",
     summary: "Demonstrated fluency in accessible, responsive HTML and CSS layouts.",
     details: "A web foundation covering semantic HTML, responsive layouts, accessibility, visual hierarchy, and modern CSS techniques.",
-    assetPath: "",
-    assetType: "",
   },
   {
     id: "git-essentials",
@@ -46,8 +43,6 @@ const certifications = [
     category: "Engineering practice",
     summary: "Version-control fundamentals for collaborative software delivery.",
     details: "Covers practical Git workflows, branching, commits, collaboration, and repository hygiene for maintainable project history.",
-    assetPath: "",
-    assetType: "",
   },
   {
     id: "c-sharp",
@@ -58,8 +53,6 @@ const certifications = [
     category: "Programming",
     summary: "A formal programming credential covering core C# concepts and application development.",
     details: "A programming foundation in C# syntax, object-oriented design, data structures, and application development patterns.",
-    assetPath: "",
-    assetType: "",
   },
 ];
 
@@ -68,93 +61,232 @@ const visibleCertifications = featured ? certifications.slice(0, 3) : certificat
 ---
 
 <div class="certification-grid">
-  {visibleCertifications.map((certification) => (
-    <article class="certification-card">
-      <div class="certification-card__inner">
-        <div class="certification-card__face certification-card__face--front">
-          <button
-            class="certification-card__flip"
-            type="button"
-            aria-expanded="false"
-            aria-label={`Show details for ${certification.title}`}
-          >
-            <span class="certification-card__topline">
-              <span class="certification-card__mark">{certification.mark}</span>
-              <span class="certification-card__year">{certification.year}</span>
-            </span>
-            <span class="certification-card__category">{certification.category}</span>
-            <strong>{certification.title}</strong>
-            <span class="certification-card__issuer">{certification.issuer}</span>
-            <span class="certification-card__open">View credential <span aria-hidden="true">↻</span></span>
-          </button>
+  {visibleCertifications.map((cert) => (
+    <article class:list={["card", "credential", { "credential--document": cert.assetPath }]}>
+      <div class="credential__info">
+        <div class="credential__meta">
+          <span class="credential__mark" aria-hidden="true">{cert.mark}</span>
+          <span>{cert.date ?? cert.year}</span>
         </div>
-        <div class="certification-card__face certification-card__face--back" aria-hidden="true" inert>
-          <div class="certification-card__back-content">
-            <button
-              class="certification-card__return"
-              type="button"
-              aria-expanded="false"
-              aria-label={`Return to ${certification.title} summary`}
-              tabindex="-1"
-            >← Back</button>
-            <p class="certification-card__category">{certification.category}</p>
-            <strong class="certification-card__back-title">{certification.title}</strong>
-            <p class="certification-card__back-meta">{certification.issuer} · {certification.date ?? certification.year}</p>
-            <p class="certification-card__back-summary">{certification.summary}</p>
-            <p class="certification-card__back-detail">{certification.details}</p>
-            {certification.assetType === "pdf" && certification.assetPath ? (
-              <>
-                <iframe
-                  class="certification-card__preview"
-                  src={`${certification.assetPath}#toolbar=0&navpanes=0`}
-                  title={`${certification.title} PDF preview`}
-                  loading="lazy"
-                  tabindex="-1"
-                ></iframe>
-                <a class="certification-card__pdf-link" href={certification.assetPath} target="_blank" rel="noreferrer">
-                  Open PDF in a new tab <span aria-hidden="true">↗</span>
-                </a>
-              </>
-            ) : (
-              <p class="certification-card__pending">A document preview is not available for this credential.</p>
-            )}
-          </div>
-        </div>
+        <p class="eyebrow">{cert.category}</p>
+        <h3>{cert.title}</h3>
+        <p class="credential__issuer">{cert.issuer}</p>
+        <p>{cert.summary}</p>
+        <details>
+          <summary>Credential details</summary>
+          <p>{cert.details}</p>
+        </details>
       </div>
+      {cert.assetPath && (
+        <div class="credential__document">
+          <button type="button" aria-haspopup="dialog" aria-controls={cert.id} class="credential__preview">
+            <img src={cert.thumbnail} alt="" width="640" height="495" loading="lazy" />
+            <span>View certificate</span>
+          </button>
+          <a href={cert.assetPath} target="_blank" rel="noreferrer">Open PDF in a new tab</a>
+          <dialog id={cert.id} aria-label={cert.title}>
+            <div class="credential__toolbar">
+              <a href={cert.assetPath} target="_blank" rel="noreferrer">Open PDF</a>
+              <button type="button" class="button button--secondary" data-zoom aria-pressed="false">Zoom</button>
+              <form method="dialog"><button class="button button--secondary" autofocus>Close</button></form>
+            </div>
+            <div class="credential__canvas" tabindex="0" role="region" aria-label="Certificate image">
+              <img src={cert.preview} alt={`${cert.title} awarded to Bryant Hayden by ${cert.issuer} on ${cert.date ?? cert.year}`} loading="lazy" />
+            </div>
+          </dialog>
+        </div>
+      )}
     </article>
   ))}
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>(".certification-card").forEach((card) => {
-    const flipButton = card.querySelector<HTMLButtonElement>(".certification-card__flip");
-    const returnButton = card.querySelector<HTMLButtonElement>(".certification-card__return");
-    const front = card.querySelector<HTMLElement>(".certification-card__face--front");
-    const back = card.querySelector<HTMLElement>(".certification-card__face--back");
+  for (const preview of document.querySelectorAll<HTMLButtonElement>(".credential__preview")) {
+    const dialog = document.getElementById(preview.getAttribute("aria-controls")!);
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+    const zoom = dialog.querySelector<HTMLButtonElement>("[data-zoom]")!;
+    const canvas = dialog.querySelector<HTMLElement>(".credential__canvas")!;
 
-    if (!flipButton || !returnButton || !front || !back) {
-      throw new Error("A certification card is missing its flip controls or faces.");
+    function setZoom(enabled: boolean) {
+      zoom.setAttribute("aria-pressed", String(enabled));
+      canvas.classList.toggle("is-zoomed", enabled);
+      canvas.scrollTo(0, 0);
     }
 
-    const setFlipped = (flipped: boolean, restoreFocus = true) => {
-      card.classList.toggle("is-flipped", flipped);
-      flipButton.setAttribute("aria-expanded", String(flipped));
-      returnButton.setAttribute("aria-expanded", String(flipped));
-      front.setAttribute("aria-hidden", String(flipped));
-      back.setAttribute("aria-hidden", String(!flipped));
-      front.toggleAttribute("inert", flipped);
-      back.toggleAttribute("inert", !flipped);
-      flipButton.tabIndex = flipped ? -1 : 0;
-      returnButton.tabIndex = flipped ? 0 : -1;
-      if (restoreFocus) (flipped ? returnButton : flipButton).focus();
-    };
-
-    flipButton.addEventListener("click", () => setFlipped(true));
-    returnButton.addEventListener("click", () => setFlipped(false));
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && card.classList.contains("is-flipped")) {
-        setFlipped(false);
-      }
-    });
-  });
+    preview.addEventListener("click", () => dialog.showModal());
+    zoom.addEventListener("click", () => setZoom(!canvas.classList.contains("is-zoomed")));
+    dialog.addEventListener("close", () => setZoom(false));
+  }
 </script>
+
+<style>
+  .certification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .credential {
+    background: linear-gradient(145deg, var(--panel-alt), var(--panel));
+    overflow-wrap: anywhere;
+  }
+
+  .credential--document {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr minmax(260px, 35%);
+    align-items: center;
+    gap: var(--space-6);
+    border-color: rgba(126, 240, 197, 0.42);
+  }
+
+  .credential__meta,
+  .credential__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--primary-strong);
+    font-size: var(--type-sm);
+    font-weight: 700;
+  }
+
+  .credential__mark {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(126, 240, 197, 0.45);
+    border-radius: 50%;
+    background: rgba(126, 240, 197, 0.1);
+    color: var(--accent);
+  }
+
+  .credential__info p {
+    margin: 0 0 var(--space-3);
+  }
+
+  .credential__info .eyebrow {
+    margin: var(--space-5) 0 var(--space-2);
+  }
+
+  .credential h3 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    margin: 0 0 var(--space-1);
+    line-height: 1.25;
+  }
+
+  .credential__issuer {
+    color: var(--primary-strong);
+    font-size: var(--type-sm);
+    font-weight: 700;
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    cursor: pointer;
+    padding: var(--space-3) 0;
+    color: var(--primary-strong);
+    font-weight: 700;
+  }
+
+  .credential__document {
+    text-align: center;
+  }
+
+  .credential__preview {
+    display: block;
+    padding: 0;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: zoom-in;
+  }
+
+  .credential__preview:hover {
+    border-color: var(--primary);
+  }
+
+  .credential__preview img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+
+  .credential__preview span,
+  .credential__document a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--type-sm);
+  }
+
+  dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: var(--space-3);
+    background: var(--bg-strong);
+  }
+
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .credential__toolbar a {
+    margin-right: auto;
+  }
+
+  .credential__toolbar button {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
+  [aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .credential__canvas {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .credential__canvas img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .credential__canvas.is-zoomed img {
+    max-width: none;
+    width: max(150%, 1100px);
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .certification-grid,
+    .credential--document {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .credential {
+      padding: var(--space-4);
+    }
+  }
+</style>
