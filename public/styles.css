@@ -89,6 +89,34 @@ img {
   border-bottom: 1px solid var(--line);
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 16px;
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.resume-document a:focus-visible {
+  outline-color: #173b62;
+}
+
+main :focus-visible {
+  scroll-margin-top: 104px;
+}
+
 .page-top-anchor {
   width: 1px;
   height: 1px;
@@ -1181,8 +1209,12 @@ a.project-card:focus-visible {
     gap: 2px;
     overflow: visible;
     overflow-y: hidden;
-    padding: 2px 1px 5px;
+    padding: 0 1px;
     scrollbar-width: none;
+  }
+
+  .nav__link:focus-visible {
+    outline-offset: -3px;
   }
 
   .nav__links::-webkit-scrollbar {
@@ -1191,7 +1223,7 @@ a.project-card:focus-visible {
 
   .nav__link {
     flex: 0 0 auto;
-    min-height: 32px;
+    min-height: 44px;
     padding: 7px 4px;
     font-size: 0.72rem;
     white-space: nowrap;
@@ -1382,6 +1414,15 @@ a.project-card:focus-visible {
   color: #3c5878;
   font-size: 1.05rem;
   font-weight: 700;
+}
+
+.resume-header .eyebrow {
+  color: #216b9b;
+}
+
+.resume-pdf,
+.contact-hero .cta-row {
+  margin-top: var(--space-4);
 }
 
 .resume-contact {
@@ -2359,6 +2400,23 @@ a.project-card:focus-visible {
     justify-items: center;
     gap: var(--space-2);
     padding: 0 8px;
+  }
+
+  .split-hero__choices {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .split-hero__choices a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: var(--type-sm);
+    font-weight: 700;
   }
 
   .split-hero__mobile-copy {
@@ -3374,10 +3432,15 @@ a.project-card:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .button:hover {
+    transform: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
 
+  .button,
   .personal-media-thumbnail img {
     transition: none;
   }

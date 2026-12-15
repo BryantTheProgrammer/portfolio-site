@@ -30,7 +30,7 @@ import SiteIcons from "../components/SiteIcons.astro";
   <body>
     <SiteNav active="portfolio" />
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <SplitHero />
 
       <section class="portfolio-intro" id="portfolio-intro">
@@ -48,6 +48,7 @@ import SiteIcons from "../components/SiteIcons.astro";
               <div class="cta-row">
                 <a class="button button--primary" href="/projects">Explore Projects</a>
                 <a class="button button--secondary" href="/contact">Get in Touch</a>
+                <a class="button button--secondary" href="/resume">Resume</a>
               </div>
             </div>
           </div>

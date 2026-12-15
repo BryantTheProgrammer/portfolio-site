@@ -28,7 +28,7 @@ import SiteIcons from "../components/SiteIcons.astro";
   <body class="resume-page">
     <SiteNav active="resume" />
 
-    <main class="resume-shell">
+    <main id="main-content" tabindex="-1" class="resume-shell">
       <div class="container">
         <article class="resume-document">
           <header class="resume-header">
@@ -36,11 +36,11 @@ import SiteIcons from "../components/SiteIcons.astro";
               <p class="eyebrow">Resume</p>
               <h1>Bryant Hayden</h1>
               <p class="resume-role">Controls Engineer</p>
+              <a class="button button--primary resume-pdf" href="/resume.pdf" target="_blank" rel="noreferrer">Open PDF Version</a>
             </div>
             <div class="resume-contact">
               <a href="mailto:bryantchayden@gmail.com">bryantchayden@gmail.com</a>
               <a href="https://www.linkedin.com/in/bhcs1/" target="_blank" rel="noreferrer">linkedin.com/in/bhcs1</a>
-              <span>(971) 716-6117</span>
               <span>Lebanon, OR</span>
             </div>
           </header>

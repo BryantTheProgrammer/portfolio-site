@@ -22,6 +22,7 @@
   <div class="split-hero__portrait">
     <img
       class="split-hero__image split-hero__image--professional"
+      draggable="false"
       src="/img/bryant-pro.png"
       alt=""
       width="1024"
@@ -29,6 +30,7 @@
     />
     <img
       class="split-hero__image split-hero__image--personal"
+      draggable="false"
       src="/img/bryant-personal.png"
       alt=""
       width="1024"
@@ -37,26 +39,27 @@
   </div>
 
   <nav class="split-hero__mobile-nav" aria-label="Portfolio introduction">
-    <p class="split-hero__mobile-copy">Swipe left or right to explore—or keep scrolling.</p>
+    <div class="split-hero__choices">
+      <a href="/personal">Personal</a>
+      <a href="/journey">Professional</a>
+    </div>
+    <p class="split-hero__mobile-copy">Choose a path or swipe the portrait.</p>
   </nav>
 </section>
 
 <script>
-  const splitHero = document.querySelector(".split-hero");
+  const splitHero = document.querySelector<HTMLElement>(".split-hero");
 
   if (splitHero instanceof HTMLElement) {
     const desktopHover = window.matchMedia("(hover: hover) and (min-width: 761px)");
     const mobileInteraction = window.matchMedia("(max-width: 760px), (hover: none)");
     let pointerStartX = 0;
     let pointerStartY = 0;
-    let pointerDeltaX = 0;
-    let pointerDeltaY = 0;
-    let isDragging = false;
+    let activePointer: number | null = null;
 
     splitHero.addEventListener("pointermove", (event) => {
-      if (mobileInteraction.matches && isDragging) {
-        pointerDeltaX = event.clientX - pointerStartX;
-        pointerDeltaY = event.clientY - pointerStartY;
+      if (event.pointerId === activePointer) {
+        const pointerDeltaX = event.clientX - pointerStartX;
         const position = Math.max(
           0,
           Math.min(1, 0.5 + pointerDeltaX / splitHero.getBoundingClientRect().width),
@@ -85,32 +88,34 @@
     splitHero.addEventListener("pointerdown", (event) => {
       if (
         !mobileInteraction.matches ||
-        event.button !== 0 ||
+        activePointer !== null || !event.isPrimary || event.button !== 0 ||
         !(event.target instanceof Element) ||
         !event.target.closest(".split-hero__portrait")
       ) {
         return;
       }
 
-      isDragging = true;
+      activePointer = event.pointerId;
       pointerStartX = event.clientX;
       pointerStartY = event.clientY;
-      pointerDeltaX = 0;
-      pointerDeltaY = 0;
       splitHero.classList.add("is-dragging");
       splitHero.setPointerCapture(event.pointerId);
     });
 
-    const finishMobileSwipe = () => {
-      if (!isDragging) return;
+    const finishMobileSwipe = (event: PointerEvent) => {
+      if (event.pointerId !== activePointer) return;
 
-      isDragging = false;
+      activePointer = null;
       splitHero.classList.remove("is-dragging");
       splitHero.style.setProperty("--x", "50%");
 
+      if (event.type !== "pointerup" || !mobileInteraction.matches) return;
+
+      const pointerDeltaX = event.clientX - pointerStartX;
+      const pointerDeltaY = event.clientY - pointerStartY;
       const isHorizontalSwipe =
-        Math.abs(pointerDeltaX) >= 24 &&
-        Math.abs(pointerDeltaX) > Math.abs(pointerDeltaY) * 1.2;
+        Math.abs(pointerDeltaX) >= 48 &&
+        Math.abs(pointerDeltaX) > Math.abs(pointerDeltaY) * 1.5;
 
       if (isHorizontalSwipe) {
         window.location.assign(pointerDeltaX > 0 ? "/personal" : "/journey");
@@ -119,6 +124,7 @@
 
     splitHero.addEventListener("pointerup", finishMobileSwipe);
     splitHero.addEventListener("pointercancel", finishMobileSwipe);
+    splitHero.addEventListener("lostpointercapture", finishMobileSwipe);
 
     splitHero.addEventListener("pointerleave", () => {
       if (mobileInteraction.matches) return;

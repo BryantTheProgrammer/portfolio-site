@@ -26,12 +26,16 @@ import SiteIcons from "../components/SiteIcons.astro";
   <body class="contact-page">
     <SiteNav active="contact" />
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="contact-hero">
         <div class="container">
           <p class="eyebrow">Start a conversation</p>
           <h1>Let’s talk about production systems that need to work.</h1>
           <p class="lead">I’m open to conversations about SCADA, MES, IIoT, industrial automation, analytics, and the people who make those systems useful.</p>
+          <div class="cta-row">
+            <a class="button button--primary" href="mailto:bryantchayden@gmail.com">Email me</a>
+            <a class="button button--secondary" href="https://www.linkedin.com/in/bhcs1/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
         </div>
       </section>
 
