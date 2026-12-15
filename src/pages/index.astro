@@ -5,6 +5,9 @@ import SiteCredit from "../components/SiteCredit.astro";
 import CertificationGrid from "../components/CertificationGrid.astro";
 import SplitHero from "../components/SplitHero.astro";
 import SiteIcons from "../components/SiteIcons.astro";
+import { projects } from "../data/projects.js";
+
+const featured = projects.filter(({ slug }) => ["laser-etcher", "plant-floor-visibility"].includes(slug));
 ---
 
 <!DOCTYPE html>
@@ -28,7 +31,7 @@ import SiteIcons from "../components/SiteIcons.astro";
     <SiteIcons />
   </head>
   <body>
-    <SiteNav active="portfolio" />
+    <SiteNav />
 
     <main id="main-content" tabindex="-1">
       <SplitHero />
@@ -47,7 +50,7 @@ import SiteIcons from "../components/SiteIcons.astro";
               </p>
               <div class="cta-row">
                 <a class="button button--primary" href="/projects">Explore Projects</a>
-                <a class="button button--secondary" href="/contact">Get in Touch</a>
+                <a class="button button--secondary" href="#contact">Contact me</a>
                 <a class="button button--secondary" href="/resume">Resume</a>
               </div>
             </div>
@@ -73,10 +76,32 @@ import SiteIcons from "../components/SiteIcons.astro";
         </div>
       </section>
 
+      <section class="section featured-work" aria-labelledby="featured-title">
+        <div class="container">
+          <div class="section__header section__header--split">
+            <h2 class="section__title" id="featured-title">Selected engineering work</h2>
+            <a href="/projects">All projects →</a>
+          </div>
+          <div class="featured-work__list">
+            {featured.map((project) => (
+              <a class="card featured-work__link" href={`/projects/${project.slug}`}>
+                <img src={project.image} alt="" loading="lazy" />
+                <div>
+                  <p class="eyebrow">{project.kicker}</p>
+                  <h3>{project.title}</h3>
+                  <span>View case study →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="expertise" class="section">
         <div class="container">
-          <div class="section__header">
+          <div class="section__header section__header--split">
             <h2 class="section__title">Core Expertise</h2>
+            <a href="/journey">My professional journey →</a>
           </div>
           <div class="grid skills-grid">
             <div class="card">
@@ -113,17 +138,17 @@ import SiteIcons from "../components/SiteIcons.astro";
         </div>
       </section>
 
-      <section id="contact" class="section contact">
+      <section id="contact" class="section contact" aria-labelledby="contact-title" tabindex="-1">
         <div class="container">
           <div class="card contact-card">
             <div>
-              <p class="eyebrow">Let’s Connect</p>
-              <h2 class="section__title">Open to automation, integration, and analytics opportunities.</h2>
+              <h2 class="section__title" id="contact-title">Contact me</h2>
+              <p>Have a project or role in industrial automation, integration, or analytics? Tell me what you’re working on.</p>
             </div>
             <div class="contact-links">
-              <a class="button button--secondary" href="mailto:bryantchayden@gmail.com">Email</a>
+              <a class="button button--primary" href="mailto:bryantchayden@gmail.com">Email me</a>
               <a class="button button--secondary" href="https://www.linkedin.com/in/bhcs1/" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a class="button button--secondary" href="/contact-card">Contact Card</a>
+              <a class="button button--secondary" href="/contact-card">Contact card</a>
               <a class="button button--secondary" href="/resume">Resume</a>
             </div>
           </div>
